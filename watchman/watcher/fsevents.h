@@ -115,6 +115,9 @@ class FSEventsWatcher : public Watcher {
   PendingCollection* sink_{nullptr};
 
   std::unique_ptr<FSEventsStream> stream_;
+  // For debug-fsevents-inject-drop: how many more replacement streams should
+  // also report a drop, so tests can make journal replays fail in a row.
+  std::atomic<int> injectDropsAfterResync_{0};
   const bool attemptResyncOnDrop_{false};
   const bool hasFileWatching_{false};
   const bool enableStreamFlush_{true};
